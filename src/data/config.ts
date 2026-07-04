@@ -6,8 +6,8 @@ export const siteConfig = {
   tagline: "Education Should Never Depend Upon Financial Status",
   description:
     "Priyadarshi IAS Academy is India's premier civil services coaching institute committed to affordable, world-class UPSC, WBCS & PSC preparation. We believe every deserving student deserves a chance to serve the nation.",
-  url: "https://priyadarshiias.com",
-  ogImage: "https://priyadarshiias.com/og-image.jpg",
+  url: process.env.NEXT_PUBLIC_SITE_URL || (process.env.NEXT_PUBLIC_VERCEL_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}` : "https://priyadarshiias.com"),
+  ogImage: (process.env.NEXT_PUBLIC_SITE_URL || (process.env.NEXT_PUBLIC_VERCEL_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}` : "https://priyadarshiias.com")) + "/og-image.jpg",
   foundedYear: 2015,
 
   contact: {
@@ -53,13 +53,13 @@ export const siteConfig = {
   },
 
   formspree: {
-    contact: "https://formspree.io/f/placeholder",
-    admission: "https://formspree.io/f/placeholder",
-    scholarship: "https://formspree.io/f/placeholder",
-    newsletter: "https://formspree.io/f/placeholder",
+    contact: process.env.NEXT_PUBLIC_FORMSPREE_CONTACT || "https://formspree.io/f/placeholder",
+    admission: process.env.NEXT_PUBLIC_FORMSPREE_ADMISSION || "https://formspree.io/f/placeholder",
+    scholarship: process.env.NEXT_PUBLIC_FORMSPREE_SCHOLARSHIP || "https://formspree.io/f/placeholder",
+    newsletter: process.env.NEXT_PUBLIC_FORMSPREE_NEWSLETTER || "https://formspree.io/f/placeholder",
   },
 
-  ga4Id: "G-XXXXXXXXXX", // Replace with real GA4 ID
+  ga4Id: process.env.NEXT_PUBLIC_GA4_ID || "G-XXXXXXXXXX", // Replace with real GA4 ID
 };
 
 export type SiteConfig = typeof siteConfig;
